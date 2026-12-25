@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FUSSECA ONE | TOTY T9</title>
+<style>
+:root{--bg:#080b13;--panel:#111827;--gold:#e5bd62;--white:#f4f5f7;--muted:#9ca3af;--line:#283244;--blue:#102c50}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17243b 0,#080b13 58%);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:1px solid #263246;background:#080b13dd;position:sticky;top:0;z-index:5}
+.gear{border:1px solid #46536a;background:#151e2d;color:var(--gold);border-radius:12px;font-size:22px;width:44px;height:44px;cursor:pointer}
+.brand{font-weight:900;letter-spacing:2px;font-size:20px}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:4px}
+main{max-width:1000px;margin:auto;padding:24px 16px 60px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(28px,5vw,46px);margin:8px 0}.intro{color:#b9c2d0;line-height:1.5}
+.event{display:inline-block;border:1px solid #8d7138;color:var(--gold);padding:7px 12px;border-radius:20px;font-size:12px;margin:8px 0 18px}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.8fr);gap:22px;align-items:start}
+.pitch{position:relative;overflow:hidden;border:2px solid #c9d6e5;border-radius:18px;padding:22px 12px;background:linear-gradient(160deg,#153d65,#0b2745 60%,#102f50);min-height:580px;box-shadow:0 18px 50px #0008}
+.pitch:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff65;border-radius:12px;pointer-events:none}
+.pitch:after{content:"";position:absolute;left:12px;right:12px;top:50%;border-top:1px solid #ffffff55;pointer-events:none}
+.circle{position:absolute;width:120px;height:120px;border:1px solid #ffffff55;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.line{position:absolute;left:12px;right:12px;top:50%;border-top:1px solid #ffffff55}
+.rows{height:100%;min-height:530px;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:1}
+.slotrow{display:flex;justify-content:center;gap:clamp(18px,5vw,54px)}
+.slot{width:105px;min-height:82px;border:1px solid #e5bd62;border-radius:12px;background:#09182bd9;color:white;cursor:pointer;padding:8px 5px;text-align:center;box-shadow:0 5px 14px #0005}
+.slot:hover,.slot:focus{background:#263b54;outline:2px solid #f5d98e}
+.slot .pos{display:block;color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:1px;margin-bottom:7px}
+.slot .player{font-weight:bold;font-size:13px;overflow-wrap:anywhere}
+.slot .hint{display:block;color:#aeb9c9;font-size:10px;margin-top:5px}
+.side,.panel{background:#111827;border:1px solid var(--line);border-radius:16px;padding:18px}
+.side h2,.panel h2{margin:0 0 12px;font-size:19px}.side p{color:#b9c2d0;font-size:13px;line-height:1.5}
+.progress{height:8px;background:#273244;border-radius:20px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:var(--gold);width:0}
+.primary,.secondary,.danger{border:0;border-radius:10px;padding:12px 15px;font-weight:bold;cursor:pointer}
+.primary{background:var(--gold);color:#16120a;width:100%}.secondary{background:#26364d;color:white;border:1px solid #40516b}.danger{background:#51252b;color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:11px;color:var(--muted);line-height:1.5}.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.dialog{width:min(520px,100%);max-height:85vh;overflow:auto;background:#111827;border:1px solid #536078;border-radius:18px;padding:20px;box-shadow:0 20px 70px #000a}
+.dialog h2{margin:0 0 14px}.candidate-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.candidate{background:#1c293b;border:1px solid #394960;color:white;padding:12px;border-radius:9px;text-align:left;cursor:pointer;font-weight:bold}
+.candidate:hover{border-color:var(--gold)}
+input{width:100%;background:#080e19;border:1px solid #43516a;color:white;border-radius:9px;padding:13px;margin:7px 0 14px;font-size:16px}
+.actions{display:flex;gap:9px;margin-top:14px}.actions>*{flex:1}
+.admin-list{display:grid;gap:12px;margin-top:16px}.vote-card{border:1px solid #344258;border-radius:12px;padding:13px;background:#0c1421}
+.vote-card strong{color:var(--gold)}.vote-card p{margin:7px 0;color:#d4dae4;font-size:13px}
+footer{text-align:center;color:#657187;font-size:11px;margin-top:28px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.pitch{min-height:540px}.rows{min-height:490px}.slot{width:94px;min-height:76px}.side{order:2}}
+</style>
+</head>
+<body>
+<header>
+<button class="gear" id="adminGear" aria-label="Administración" title="Administración">⚙</button>
+<div><div class="brand">FUSSECA <span>ONE</span></div><div class="sub">EVENTOS · VOTACIONES</div></div>
+</header>
+<main>
+<div class="eyebrow">EVENTO ACTIVO</div>
+<h1>TOTY T9</h1>
+<div class="event">TEAM OF THE YEAR · TEMPORADA 9</div>
+<p class="intro">Elegí un jugador para cada posición. Cuando completes la formación, confirmá tu voto con tu nombre.</p>
+<div class="layout">
+<section class="pitch" aria-label="Cancha de votación">
+ <div class="circle"></div><div class="line"></div>
+ <div class="rows">
+  <div class="slotrow"><button class="slot" data-pos="DC" data-index="0"><span class="pos">DC</span><span class="player">Elegir</span><span class="hint">Delantero</span></button><button class="slot" data-pos="DC" data-index="1"><span class="pos">DC</span><span class="player">Elegir</span><span class="hint">Delantero</span></button></div>
+  <div class="slotrow"><button class="slot" data-pos="MC" data-index="0"><span class="pos">MC</span><span class="player">Elegir</span><span class="hint">Mediocampo</span></button><button class="slot" data-pos="MC" data-index="1"><span class="pos">MC</span><span class="player">Elegir</span><span class="hint">Mediocampo</span></button></div>
+  <div class="slotrow"><button class="slot" data-pos="DFC" data-index="0"><span class="pos">DFC</span><span class="player">Elegir</span><span class="hint">Defensa</span></button><button class="slot" data-pos="DFC" data-index="1"><span class="pos">DFC</span><span class="player">Elegir</span><span class="hint">Defensa</span></button></div>
+  <div class="slotrow"><button class="slot" data-pos="GK" data-index="0"><span class="pos">GK</span><span class="player">Elegir</span><span class="hint">Arquero</span></button></div>
+ </div>
+</section>
+<aside class="side">
+ <h2>Tu votación</h2>
+ <p>Completá los 7 lugares de la cancha. Cada posición tiene su propia lista de candidatos.</p>
+ <div class="progress"><div id="progressBar"></div></div>
+ <p id="progressText">0 de 7 posiciones elegidas</p>
+ <button class="primary" id="confirmBtn" disabled>CONFIRMAR VOTO</button>
+ <p class="small">Después de confirmar, el voto queda guardado en este dispositivo y no se puede editar desde esta pantalla.</p>
+ <p class="small">Aviso: esta versión es una demo local. Los votos no se envían a internet ni se sincronizan entre dispositivos.</p>
+</aside>
+</div>
+<section class="panel hidden" id="adminPanel" style="margin-top:22px">
+ <h2>Administración · TOTY T9</h2>
+ <p class="small" id="adminSummary">Resultados guardados en este dispositivo.</p>
+ <div class="actions"><button class="secondary" id="exportBtn">Exportar votos CSV</button><button class="danger" id="clearBtn">Borrar todos los votos</button></div>
+ <div class="admin-list" id="votesList"></div>
+</section>
+<footer>FUSSECA ONE · Prototipo local</footer>
+</main>
+
+<div class="modal hidden" id="candidateModal"><div class="dialog"><h2 id="candidateTitle">Elegí un jugador</h2><div class="candidate-list" id="candidateList"></div><div class="actions"><button class="secondary" id="closeCandidates">Cerrar</button></div></div></div>
+<div class="modal hidden" id="nameModal"><div class="dialog"><h2>Confirmar tu voto</h2><p class="small">Escribí tu nombre para que la administración pueda identificar tu voto.</p><label for="voterName">Tu nombre</label><input id="voterName" maxlength="40" placeholder="Ej.: Thiago"><div class="actions"><button class="secondary" id="cancelName">Volver</button><button class="primary" id="saveVote">Enviar voto</button></div></div></div>
+<div class="modal hidden" id="adminModal"><div class="dialog"><h2>Acceso de administración</h2><label for="adminPassword">Contraseña</label><input id="adminPassword" type="password" placeholder="Contraseña de admin"><div class="actions"><button class="secondary" id="cancelAdmin">Cancelar</button><button class="primary" id="loginAdmin">Entrar</button></div><p class="small">En esta demo la clave está en el código del navegador. No uses esta versión para una votación oficial o con datos privados.</p></div></div>
+<script>
+const candidates = {
+ GK:["XARIX","J0KE","SPIDERDIBU","SPRIN","RAZE"],
+ DFC:["VANAK","COBRIX","POOL","KAWA","MARTIN","PIONER","XAXE","SIXSAV","GAELONOF","CHANGOZAX","LEINAD"],
+ MC:["TRONCO","XAVI","DAVID","TITO","ALEXITO","SANMAXI","FRANKASHI","CBAS","YAGO","RG2","IVANCHO","MAURI","QUIVERY","WHAOS"],
+ DC:["PITZU","RICARDO","ADEL","SANLEGENDS","SHOLECK","KERRY","ROMBO","LEFTAY","RODNEY"]
+};
+const ADMIN_PASSWORD = "59260465JEJE"; // Solo demostración: no es una autenticación segura.
+const STORAGE_KEY = "fusseca_one_toty_t9_votes_v1";
+const VOTED_KEY = "fusseca_one_toty_t9_voted_v1";
+let selection = {GK:[null],DFC:[null,null],MC:[null,null],DC:[null,null]};
+let activePos = null, activeIndex = 0;
+const $ = id => document.getElementById(id);
+const getVotes = () => {try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch{return []}};
+const voted = () => localStorage.getItem(VOTED_KEY)==="yes";
+function render(){
+ document.querySelectorAll(".slot").forEach(btn=>{
+  const p=btn.dataset.pos,i=Number(btn.dataset.index),name=selection[p][i];
+  btn.querySelector(".player").textContent=name||"Elegir";
+  btn.querySelector(".hint").textContent=name?"Seleccionado":"Tocar para elegir";
+  btn.disabled=voted();
+ });
+ const count=Object.values(selection).flat().filter(Boolean).length;
+ $("progressBar").style.width=(count/7*100)+"%";
+ $("progressText").textContent=`${count} de 7 posiciones elegidas`;
+ $("confirmBtn").disabled=count!==7||voted();
+ if(voted()){$("confirmBtn").textContent="VOTO YA ENVIADO";$("progressText").textContent="Ya registraste un voto en este navegador."}
+}
+document.querySelectorAll(".slot").forEach(btn=>btn.addEventListener("click",()=>{
+ if(voted())return;
+ activePos=btn.dataset.pos;activeIndex=Number(btn.dataset.index);
+ $("candidateTitle").textContent=`Elegí tu ${activePos}`;
+ $("candidateList").innerHTML="";
+ candidates[activePos].forEach(name=>{
+  const b=document.createElement("button");b.className="candidate";b.textContent=name;
+  b.onclick=()=>{selection[activePos][activeIndex]=name;$("candidateModal").classList.add("hidden");render()};
+  $("candidateList").appendChild(b);
+ });
+ $("candidateModal").classList.remove("hidden");
+}));
+$("closeCandidates").onclick=()=>$("candidateModal").classList.add("hidden");
+$("confirmBtn").onclick=()=>{if(!voted())$("nameModal").classList.remove("hidden")};
+$("cancelName").onclick=()=>$("nameModal").classList.add("hidden");
+$("saveVote").onclick=()=>{
+ const name=$("voterName").value.trim();
+ if(!name){alert("Escribí tu nombre para continuar.");return}
+ if(voted()){alert("Este navegador ya registró un voto.");return}
+ const votes=getVotes();
+ votes.push({name,submittedAt:new Date().toISOString(),selection:JSON.parse(JSON.stringify(selection))});
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(votes));
+ localStorage.setItem(VOTED_KEY,"yes");
+ $("nameModal").classList.add("hidden");$("voterName").value="";
+ render();alert("¡Voto registrado! Gracias por participar.");
+};
+$("adminGear").onclick=()=>{$("adminPassword").value="";$("adminModal").classList.remove("hidden")};
+$("cancelAdmin").onclick=()=>$("adminModal").classList.add("hidden");
+$("loginAdmin").onclick=()=>{
+ if($("adminPassword").value!==ADMIN_PASSWORD){alert("Contraseña incorrecta.");return}
+ $("adminModal").classList.add("hidden");$("adminPanel").classList.remove("hidden");renderAdmin();
+ $("adminPanel").scrollIntoView({behavior:"smooth"});
+};
+function renderAdmin(){
+ const votes=getVotes();$("adminSummary").textContent=`${votes.length} voto(s) registrado(s) en este dispositivo.`;
+ $("votesList").innerHTML="";
+ if(!votes.length){$("votesList").innerHTML='<p class="small">Todavía no hay votos registrados.</p>';return}
+ votes.forEach((v,i)=>{
+  const card=document.createElement("div");card.className="vote-card";
+  const date=new Date(v.submittedAt).toLocaleString("es-UY");
+  const title=document.createElement("strong");title.textContent=`${i+1}. ${v.name}`;
+  const when=document.createElement("p");when.textContent=`Enviado: ${date}`;
+  const details=document.createElement("p");
+  details.textContent=["GK","DFC","MC","DC"].map(pos=>`${pos}: ${v.selection[pos].join(", ")}`).join(" | ");
+  card.append(title,when,details);$("votesList").appendChild(card);
+ });
+}
+$("exportBtn").onclick=()=>{
+ const votes=getVotes();const rows=[["Nombre","Fecha","GK","DFC 1","DFC 2","MC 1","MC 2","DC 1","DC 2"]];
+ votes.forEach(v=>rows.push([v.name,v.submittedAt,v.selection.GK[0],...v.selection.DFC,...v.selection.MC,...v.selection.DC]));
+ const csv=rows.map(r=>r.map(x=>'"'+String(x??"").replaceAll('"','""')+'"').join(",")).join("\n");
+ const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="fusseca-one-votos-toty-t9.csv";a.click();URL.revokeObjectURL(url);
+};
+$("clearBtn").onclick=()=>{
+ if(!confirm("¿Seguro que querés borrar todos los votos de este dispositivo? Esta acción no se puede deshacer."))return;
+ localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(VOTED_KEY);selection={GK:[null],DFC:[null,null],MC:[null,null],DC:[null,null]};render();renderAdmin();
+};
+render();
+</script>
+</body>
+</html>
